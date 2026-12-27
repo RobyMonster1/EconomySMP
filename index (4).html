@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7cc0b4">
+  <meta name="description" content="Magazinul oficial EconomySMP — rank-uri, crate keys și pachete pentru Minecraft.">
+  <title>EconomySMP — Official Store</title>
+  <script>
+    // linkurile din emailuri și întoarcerea de la Google ajung aici; contul le procesează
+    if (/^#(access_token|confirmation_token|recovery_token|invite_token|email_change_token|error)=/.test(location.hash)) location.replace("/cont/" + location.hash);
+    window.siteData = fetch("/api/site").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    window.siteData.catch(() => {});
+  </script>
+  <link rel="preload" href="assets/fonts/monocraft.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="sky">
+    <div class="cloud cloud-a"></div><div class="cloud cloud-b"></div><div class="cloud cloud-c"></div>
+    <header class="nav wrap">
+      <a class="brand" href="#"><span class="brand-cube" data-pixel="coin"></span><span>Economy<b>SMP</b><small>Magazin oficial</small></span></a>
+      <nav id="menu"><a href="#shop">Magazin</a><a href="#how">Cum cumperi</a><a href="#support">Ajutor</a></nav>
+      <div class="nav-actions"><a class="btn account-link" id="accountLink" href="/cont/">Contul meu</a><button class="btn" id="copyIp">Copiază IP</button>
+        <button class="btn btn-green cart-open" data-cart-open aria-haspopup="dialog"><i data-pixel="cart"></i>Coș<span class="cart-count" data-cart-count hidden></span></button></div>
+    </header>
+
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <h1><span>Construiește.</span> <span>Tranzacționează.</span> <span>Dominează.</span></h1>
+        <div class="splash">Acum și cu imperii!</div>
+        <p>Susține EconomySMP și deblochează beneficii exclusive. Cumpărăturile eligibile sunt livrate automat în joc după confirmarea plății.</p>
+        <div class="hero-actions">
+          <a class="btn btn-green" href="#shop">Explorează magazinul</a>
+          <button class="ip-plate" id="copyIp2" aria-label="Copiază adresa serverului"><span><small>Adresa serverului</small><strong id="serverIp">193.46.81.92:30039</strong></span><i data-pixel="copy"></i></button>
+        </div>
+      </div>
+      <canvas class="island" id="island" width="224" height="236" role="img" aria-label="Insulă plutitoare din blocuri, cu o trezorerie, o tarabă și monede de aur"></canvas>
+    </section>
+  </div>
+
+  <main>
+    <section class="news" id="news" aria-label="Anunțuri" hidden></section>
+    <div class="ticker"><div class="ticker-track"><div><span>Rank-uri</span><i data-pixel="crown"></i><span>Crate Keys</span><i data-pixel="key"></i><span>Pachete Economy</span><i data-pixel="coin"></i><span>Beneficii exclusive</span><i data-pixel="gem"></i><span>Rank-uri</span><i data-pixel="crown"></i><span>Crate Keys</span><i data-pixel="key"></i><span>Pachete Economy</span><i data-pixel="coin"></i><span>Beneficii exclusive</span><i data-pixel="gem"></i></div><div aria-hidden="true"><span>Rank-uri</span><i data-pixel="crown"></i><span>Crate Keys</span><i data-pixel="key"></i><span>Pachete Economy</span><i data-pixel="coin"></i><span>Beneficii exclusive</span><i data-pixel="gem"></i><span>Rank-uri</span><i data-pixel="crown"></i><span>Crate Keys</span><i data-pixel="key"></i><span>Pachete Economy</span><i data-pixel="coin"></i><span>Beneficii exclusive</span><i data-pixel="gem"></i></div></div></div>
+
+    <section class="shop-section" id="shop"><div class="wrap">
+      <div class="section-head"><div><h2>Magazinul EconomySMP</h2><p>Alege categoria și găsește upgrade-ul potrivit.</p></div></div>
+      <div class="toolbar"><div class="filters" id="filters" role="group" aria-label="Categorii">
+        <button class="filter active" aria-pressed="true" data-category="all">Toate produsele</button>
+        <button class="filter" aria-pressed="false" data-category="ranks">Rank-uri</button>
+        <button class="filter" aria-pressed="false" data-category="kits">Kituri</button>
+        <button class="filter" aria-pressed="false" data-category="cosmetics">Costume &amp; cosmetice</button>
+        <button class="filter" aria-pressed="false" data-category="kingdoms">Regate &amp; imperii</button>
+        <button class="filter" aria-pressed="false" data-category="keys">Crate Keys</button>
+        <button class="filter" aria-pressed="false" data-category="money">Economy</button>
+        <button class="filter" aria-pressed="false" data-category="bundles">Pachete</button>
+      </div><label class="search"><i data-pixel="search"></i><input id="search" type="search" aria-label="Caută un produs" placeholder="Caută un produs..."></label></div>
+      <div class="product-grid" id="products"><p class="grid-note">Se încarcă produsele…</p></div>
+      <div class="empty" id="empty" hidden><i data-pixel="bag"></i><p>Nu am găsit produse în această categorie.</p></div>
+    </div></section>
+
+    <section class="how-section" id="how"><div class="wrap how-inner">
+      <div class="how-copy"><h2>De la shop direct în joc.</h2><p>Plata este procesată securizat de platforma de magazin. Pluginul oficial transmite comenzile către server după confirmarea tranzacției.</p></div>
+      <ol class="steps">
+        <li><span class="step-icon" data-pixel="search"></span><h3>1. Alege produsele</h3><p>Pune în coș ce vrei din magazin și stabilește cantitățile.</p></li>
+        <li><span class="step-icon" data-pixel="bag"></span><h3>2. Introdu nickname-ul</h3><p>Folosește numele exact cu care intri pe EconomySMP.</p></li>
+        <li><span class="step-icon" data-pixel="coin"></span><h3>3. Finalizează plata</h3><p>Plătește prin metodele disponibile în checkout-ul Tebex.</p></li>
+        <li><span class="step-icon" data-pixel="gift"></span><h3>4. Primești recompensa</h3><p>Comanda este trimisă serverului automat după confirmarea plății.</p></li>
+      </ol>
+    </div></section>
+  </main>
+
+  <div class="depths">
+    <section class="support wrap" id="support"><i class="support-icon" data-pixel="pet"></i><div><h2>Ai nevoie de ajutor?</h2><p>Pentru plăți, livrări sau întrebări despre produse, contactează echipa EconomySMP pe Discord.</p></div><a class="btn btn-green" id="discordLink" href="#" target="_blank" rel="noopener">Discord</a></section>
+    <footer class="footer wrap"><a class="brand" href="#"><span class="brand-cube" data-pixel="coin"></span><span>Economy<b>SMP</b><small>Magazin oficial</small></span></a><span>© <span id="year"></span> EconomySMP. Toate drepturile rezervate.</span><span>Nu suntem afiliați cu Mojang sau Microsoft.</span></footer>
+  </div>
+  <div class="hud" id="hud">
+    <div class="hud-name" id="hudName" aria-hidden="true"></div>
+    <div class="hud-stats" aria-hidden="true"><div class="hud-row" data-repeat="heart"></div><div class="hud-row" data-repeat="food"></div></div>
+    <div class="hud-xp" aria-hidden="true"><div class="hud-xp-fill" id="xpFill"></div><span class="hud-level" id="xpLevel">0</span></div>
+    <div class="hotbar" id="hotbar" role="group" aria-label="Acces rapid, tastele 1–9">
+      <button class="slot active" data-category="all" aria-pressed="true" aria-label="Toate produsele"><i data-pixel="bag"></i><span class="slot-key" aria-hidden="true">1</span></button>
+      <button class="slot" data-category="ranks" aria-pressed="false" aria-label="Rank-uri"><i data-pixel="crown"></i><span class="slot-key" aria-hidden="true">2</span></button>
+      <button class="slot" data-category="kits" aria-pressed="false" aria-label="Kituri"><i data-pixel="pick"></i><span class="slot-key" aria-hidden="true">3</span></button>
+      <button class="slot" data-category="cosmetics" aria-pressed="false" aria-label="Costume &amp; cosmetice"><i data-pixel="hood"></i><span class="slot-key" aria-hidden="true">4</span></button>
+      <button class="slot" data-category="kingdoms" aria-pressed="false" aria-label="Regate &amp; imperii"><i data-pixel="castle"></i><span class="slot-key" aria-hidden="true">5</span></button>
+      <button class="slot" data-category="keys" aria-pressed="false" aria-label="Crate Keys"><i data-pixel="key"></i><span class="slot-key" aria-hidden="true">6</span></button>
+      <button class="slot" data-category="money" aria-pressed="false" aria-label="Economy"><i data-pixel="coin"></i><span class="slot-key" aria-hidden="true">7</span></button>
+      <button class="slot" data-category="bundles" aria-pressed="false" aria-label="Pachete"><i data-pixel="gift"></i><span class="slot-key" aria-hidden="true">8</span></button>
+      <button class="slot slot-cart" data-cart-open aria-haspopup="dialog" aria-label="Coș"><i data-pixel="cart"></i><span class="cart-count" data-cart-count aria-hidden="true" hidden></span><span class="slot-key" aria-hidden="true">9</span></button>
+    </div>
+  </div>
+  <dialog class="cart" id="cart" aria-labelledby="cartTitle">
+    <div class="cart-head"><h2 id="cartTitle" tabindex="-1">Coșul tău</h2><button class="btn" id="cartClose">Închide</button></div>
+    <ul class="cart-list" id="cartList"></ul>
+    <div class="cart-empty" id="cartEmpty"><i data-pixel="cart"></i><p>Coșul este gol. Apasă „Adaugă” la un produs și îl găsești aici.</p><button class="btn btn-green" id="cartBrowse">Vezi produsele</button></div>
+    <div class="cart-foot" id="cartFoot">
+      <div class="cart-total"><span>Total</span><output id="cartTotal"></output></div>
+      <p id="cartNote" role="status"></p>
+      <button class="btn btn-green" id="cartCheckout">Continuă pe Tebex</button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"><i id="toastIcon"></i><div><strong id="toastTitle"></strong><span id="toastText"></span></div></div>
+  <script src="assets/icons.js"></script><script src="assets/scene.js"></script><script src="assets/extras.js"></script><script src="assets/app.js"></script>
+</body>
+</html>
